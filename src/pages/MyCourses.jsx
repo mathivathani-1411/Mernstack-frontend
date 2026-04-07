@@ -30,11 +30,13 @@ export default function MyCourses() {
   };
   
   const isCompleted = (courseId) => {
-    return localStorage.getItem(`course_completed_${courseId}`) === 'true';
+    const userName = localStorage.getItem('userName');
+    return localStorage.getItem(`course_completed_${userName}_${courseId}`) === 'true';
   };
   
   const hasCertificate = (courseId) => {
-    return localStorage.getItem(`certificate_downloaded_${courseId}`) === 'true';
+    const userName = localStorage.getItem('userName');
+    return localStorage.getItem(`certificate_downloaded_${userName}_${courseId}`) === 'true';
   };
 
   // Mock progress data for demonstration

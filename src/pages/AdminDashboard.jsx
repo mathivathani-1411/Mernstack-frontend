@@ -11,13 +11,20 @@ export default function AdminDashboard() {
   /* ================= FETCH REQUESTS ================= */
   const fetchRequests = async () => {
     try {
-      const res = await api.get("/enrollments/admin/requests");
-      setRequests(res.data);
+      // Fetch pending requests for display
+      const pendingRes = await api.get("/enrollments/admin/requests");
+      setRequests(pendingRes.data);
       
-      // Calculate stats
-      const pending = res.data.filter(req => req.status === 'pending').length;
-      const approved = res.data.filter(req => req.status === 'approved').length;
-      setStats({ total: res.data.length, pending, approved });
+      // Fetch all enrollments for stats
+      const allRes = await api.get("/enrollments/admin/all");
+      const allEnrollments = allRes.data;
+      
+      // Calculate stats from all enrollments
+      const pending = allEnrollments.filter(req => req.status === 'pending').length;
+      const approved = allEnrollments.filter(req => req.status === 'approved').length;
+      const total = allEnrollments.length;
+      
+      setStats({ total, pending, approved });
     } catch (err) {
       console.error("ADMIN FETCH ERROR:", err);
     }
